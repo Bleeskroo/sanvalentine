@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>San Valentine 🌹</title>
+
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background: radial-gradient(circle at center, #ff9a9e, #ff4e50);
+    color:#fff;
+    text-align:center;
+  }
+
+  .countdown{
+    font-size:100px;
+    font-weight:800;
+    animation:pulse 1s infinite;
+    text-shadow:0 10px 30px rgba(0,0,0,.2);
+  }
+  @keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.18)}
+    100%{transform:scale(1)}
+  }
+
+  /* Contenedor pegado al piso */
+  .rose-wrap{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    z-index:2;
+  }
+
+  /* Flor arriba del tallo */
+  .flower{
+    font-size:90px;
+    transform:scale(0);
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,.25));
+    animation:bloom 2s ease forwards 3s; /* florece después de que crece el tallo */
+  }
+  @keyframes bloom{
+    from{transform:scale(0)}
+    to{transform:scale(1)}
+  }
+
+  /* Tallo crece hacia arriba */
+  .stem{
+    width:8px;
+    height:0;
+    background:linear-gradient(#1fb35a,#0b7a32);
+    border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    animation:growStem 3s ease-out forwards;
+    transform-origin:bottom;
+  }
+  @keyframes growStem{
+    from{height:0}
+    to{height:220px}
+  }
+
+  .message{
+    display:none;
+    font-size:46px;
+    font-weight:800;
+    margin-top:20px;
+    text-shadow:0 0 18px rgba(255,255,255,.6);
+    animation:fadeIn 1.6s ease forwards;
+    z-index:3;
+  }
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px) scale(.95)}
+    to{opacity:1; transform:translateY(0) scale(1)}
+  }
+
+  /* Corazones naranjo */
+  .heart{
+    position:absolute;
+    bottom:-30px;
+    color:orange;
+    font-size:26px;
+    animation:floatUp 5.3s linear forwards;
+    z-index:1;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,.2));
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0); opacity:1 }
+    100%{ transform:translateY(-110vh); opacity:0 }
+  }
+</style>
+</head>
+
+<body>
+  <div class="countdown" id="countdown">5</div>
+
+  <div class="rose-wrap" id="rose">
+    <!-- ✅ Flor primero (arriba), tallo después (abajo) -->
+    <div class="flower">🌹</div>
+    <div class="stem"></div>
+  </div>
+
+  <div class="message" id="message">💖 Feliz San Valentin mi amor 💖</div>
+
+<script>
+  let count = 5;
+
+  const countdownEl = document.getElementById("countdown");
+  const roseEl = document.getElementById("rose");
+  const messageEl = document.getElementById("message");
+
+  const timer = setInterval(() => {
+    count--;
+    countdownEl.textContent = count;
+
+    if (count <= 0) {
+      clearInterval(timer);
+      countdownEl.style.display = "none";
+      startRose();
+    }
+  }, 1000);
+
+  function startRose(){
+    roseEl.style.display = "flex";
+
+    // total: 3s tallo + 2s flor (empieza en 3s) => florece completa aprox 5s
+    setTimeout(() => {
+      startHearts();
+      showMessage();
+    }, 5200);
+  }
+
+  function showMessage(){
+    messageEl.style.display = "block";
+  }
+
+  function startHearts(){
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "🧡";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (18 + Math.random() * 36) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5300);
+    }, 220);
+  }
+</script>
+</body>
+</html>
